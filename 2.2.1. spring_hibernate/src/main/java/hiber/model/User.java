@@ -9,6 +9,7 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.OneToOne;
 import javax.persistence.Table;
+import java.util.Objects;
 
 @Entity
 @Table(name = "users")
@@ -36,9 +37,7 @@ public class User {
       this.lastName = lastName;
       this.email = email;
       this.car = car;
-      if (car != null) {
-         car.setUser(this);
-      }
+
    }
    public User() {}
    
@@ -87,5 +86,18 @@ public class User {
    public void setCar(Car car) {
       this.car = car;
    }
+
+   @Override
+   public boolean equals(Object o) {
+      if (o == null || getClass() != o.getClass()) return false;
+      User user = (User) o;
+      return Objects.equals(firstName, user.firstName) && Objects.equals(lastName, user.lastName) && Objects.equals(email, user.email);
+   }
+
+   @Override
+   public int hashCode() {
+      return Objects.hash(firstName, lastName, email);
+   }
+
 
 }
